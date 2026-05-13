@@ -1,4 +1,5 @@
-{ nixpkgs, pkgs, username, ... }:
+
+{ nixpkgs, pkgs, config, lib, username, ... }:
 {
   imports = [
     ./shell
@@ -7,16 +8,23 @@
     ./fonts
     ./archive.nix
     ./vscode.nix
-    ./xdg.nix
   ];
+
+  nixpkgs.config.allowUnfree = true;
 
   home.username = username;
   home.homeDirectory = "/home/${username}";
-  systemd.user.sessionVariables = {
+  home.sessionVariables = {
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
+  home.activation.copyDesktopEntries =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p ~/.local/share/applications
 
-  nixpkgs.config.allowUnfree = true;
+      cp -fL \
+        ~/.nix-profile/share/applications/*.desktop \
+        ~/.local/share/applications/
+    '';
 
   programs = {
     home-manager.enable = true;
@@ -47,11 +55,6 @@
     firefox
     telegram-desktop
     slack
-    wechat
-    
-    # work
-    wemeet
-    feishu
   ];
 
   home.stateVersion = "26.05";

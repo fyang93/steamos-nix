@@ -2,6 +2,11 @@
 {
   home.packages = with pkgs; [
     maple-mono.variable
+    noto-fonts-color-emoji
+    material-icons
+    material-design-icons
+    font-awesome
+    nerd-fonts.symbols-only
     
     # custom fonts
     (stdenvNoCC.mkDerivation {
